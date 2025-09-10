@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Update Pelamar</title>
+    <nav th:replace="fragments/fragment :: css"></nav>
+    <nav th:replace="fragments/fragment :: js   "></nav>
+</head>
+
+<body>
+    <div id="wrapper">
+        <ul th:replace="fragments/fragment :: sidebar"></ul>
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav th:replace="fragments/fragment :: navbar"></nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Update Pelamar</h1>
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Area Chart -->
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card border-left-dark shadow mb-4">
+                                <!-- Card Header - Dropdown -->
+                                <div
+                                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-dark">Form Update Pelamar</h6>
+                                </div>
+                                <!-- Card Body -->
+                                <div class="card-body">
+                                    <div class="p-3">
+                                        <form class="user" th:action="@{/pelamar/update}" th:object="${pelamar}"
+                                            method="POST">
+                                            <input type="hidden" th:field="*{id}" />
+                                            <input type="hidden" th:field="*{user}" />
+                                            <div class="form-group">
+                                                <span>Nama</span><span style="color: red;"> *</span>
+                                                <input th:value="*{namaPelamar}" type="text" name="namaPelamar"
+                                                    class="form-control form-control-user mt-3"
+                                                    placeholder="e.g Sam Bridges" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <span>No. Telepon</span><span style="color: red;"> *</span>
+                                                <input th:value="*{noTelepon}" type="text" name="noTelepon"
+                                                    class="form-control form-control-user mt-3"
+                                                    placeholder="e.g. 081273628472" required>
+                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                                    <span>Tempat Lahir</span><span style="color: red;"> *</span>
+                                                    <input th:value="*{tempatLahir}" type="text" name="tempatLahir"
+                                                        class="form-control form-control-user mt-3"
+                                                        placeholder="e.g. Jakarta" required>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <span>Tanggal Lahir</span><span style="color: red;"> *</span>
+                                                    <input th:value="*{tanggalLahir}" type="date" name="tanggalLahir"
+                                                        class="form-control form-control-user mt-3" required>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <span>Alamat</span><span style="color: red;"> *</span>
+                                                <input th:value="*{alamat}" type="text" name="alamat"
+                                                    class="form-control form-control-user mt-3"
+                                                    placeholder="e.g. Jalan Adem Sari No. 12" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <p style="font-size: 0.8rem; color: red;">* = required</p>
+                                            </div>
+                                            <button type="submit" class="btn btn-dark btn-user btn-block">
+                                                Submit
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.container-fluid -->
+            </div>
+            <!-- End of Main Content -->
+        </div>
+        <div th:replace="fragments/fragment :: logoutModal"></div>
+    </div>
+</body>
+
+</html>

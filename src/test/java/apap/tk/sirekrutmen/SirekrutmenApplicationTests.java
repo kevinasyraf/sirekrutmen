@@ -1,0 +1,13 @@
+package apap.tk.sirekrutmen;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class SirekrutmenApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

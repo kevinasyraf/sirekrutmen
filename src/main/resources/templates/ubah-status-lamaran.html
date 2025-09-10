@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ubah Status Lamaran</title>
+    <nav th:replace="fragments/fragment :: css"></nav>
+    <nav th:replace="fragments/fragment :: js   "></nav>
+</head>
+
+<body>
+<div id="wrapper">
+    <ul th:replace="fragments/fragment :: sidebar"></ul>
+    <div id="content-wrapper" class="d-flex flex-column">
+
+        <!-- Main Content -->
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav th:replace="fragments/fragment :: navbar"></nav>
+            <!-- End of Topbar -->
+
+            <!-- Begin Page Content -->
+            <div class="container-fluid">
+                <!-- Page Heading -->
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">Ubah Status Lamaran</h1>
+                </div>
+
+                <div class="col-xl-12 col-lg-12">
+                    <div class="card border-left-dark shadow mb-4">
+                        <!-- Card Header - Dropdown -->
+                        <div
+                                class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-dark">Status berhasil diubah!</h6>
+                        </div>
+                        <!-- Card Body -->
+                        <div class="card-body">
+                            <div class="p-3">
+                                <p th:text="'No: ' + ${lamaran.id}"></p>
+                                <p th:if="${lamaran.tanggalDiterima != null}" th:text="'Tanggal Diterima: ' + ${lamaran.tanggalDiterima}"></p>
+                                <p th:if="${lamaran.tanggalDiterima == null}">Tanggal Diterima: -</p>
+                                <p th:text="'Kode Lowongan: ' + ${lamaran.lowonganModel.kodeLowongan}"></p>
+                                <p th:text="'Nama Pelamar: ' + ${lamaran.pelamarModel.namaPelamar}"></p>
+                                <p th:if="${lamaran.status == 1}">Status: Wawancara</p>
+                                <p th:if="${lamaran.status == 2}">Status: Diterima</p>
+                                <p th:if="${lamaran.status == 3}">Status: Ditolak</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- /.container-fluid -->
+        </div>
+        <!-- End of Main Content -->
+    </div>
+    <div th:replace="fragments/fragment :: logoutModal"></div>
+</div>
+</body>
+
+</html>
